@@ -1,14 +1,822 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>خبير المصروفات | لوحة تحكم المصروفات الشخصية</title>
+  <title>حماية برو | لتركيب أنظمة المراقبة والكاميرات الأمنية</title>
   
   <!-- استيراد خط Tajawal من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* الإعدادات العامة */
+    :root {
+      --font-family: 'Tajawal', sans-serif;
+      
+      /* الألوان الرئيسية */
+      --primary-color: #1e40af;
+      --primary-light: #3b82f6;
+      --secondary-color: #0ea5e9;
+      --accent-color: #f59e0b;
+      --dark-bg: #0f172a;
+      --light-bg: #f8fafc;
+      --text-dark: #1e293b;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --success: #10b981;
+      
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+      --border-radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background: var(--light-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* شريط التنقل */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white) !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* القسم الرئيسي Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+      padding: 6rem 5% 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-content {
+      text-align: center;
+      color: var(--white);
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: var(--dark-bg);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 2px solid var(--white);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--primary-color);
+    }
+
+    /* قسم الخدمات */
+    .services {
+      padding: 6rem 5%;
+      background: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .section-title p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--light-bg);
+      padding: 2.5rem;
+      border-radius: var(--border-radius);
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-color);
+    }
+
+    .service-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* قسم المميزات */
+    .features {
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+    }
+
+    .features .section-title h2 {
+      color: var(--white);
+    }
+
+    .features .section-title p {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .feature-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-item p {
+      opacity: 0.9;
+    }
+
+    /* قسم المنتجات */
+    .products {
+      padding: 6rem 5%;
+      background: var(--light-bg);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-image {
+      height: 200px;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--primary-color);
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-info h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-info p {
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    /* قسم التواصل */
+    .contact {
+      padding: 6rem 5%;
+      background: var(--white);
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.3rem;
+    }
+
+    .contact-form {
+      background: var(--light-bg);
+      padding: 2.5rem;
+      border-radius: var(--border-radius);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary-color);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* التذييل */
+    footer {
+      background: var(--dark-bg);
+      color: var(--white);
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.3rem;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: var(--accent-color);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      opacity: 0.7;
+      margin-top: 1.5rem;
+    }
+
+    /* التجاوب مع الشاشات الصغيرة */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط التنقل -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">📹</div>
+      <span>حماية برو</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#features">مميزاتنا</a></li>
+      <li><a href="#contact" class="contact-btn">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>خبراء تركيب أنظمة المراقبة والكاميرات الأمنية</h1>
+      <p>نحمي منزلك وعملك بأحدث تقنيات المراقبة الذكية. حلول أمنية متكاملة بجودة عالية وضمان حقيقي</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">اطلب استشارة مجانية</a>
+        <a href="#services" class="btn-secondary">اعرف خدماتنا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخدمات -->
+  <section class="services" id="services">
+    <div class="section-title">
+      <h2>خدماتنا المتميزة</h2>
+      <p>نقدم مجموعة شاملة من الحلول الأمنية لتلبية جميع احتياجاتك</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>كاميرات المنازل</h3>
+        <p>أنظمة مراقبة متكاملة للمنازل مع إمكانية المشاهدة عن بعد عبر الهاتف المحمول وحركة ذكية</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <h3>كاميرات الشركات</h3>
+        <p>حلول أمنية متقدمة للشركات والمصانع مع أنظمة تسجيل عالية الدقة وإدارة مركزية</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏪</div>
+        <h3>المتاجر والمحلات</h3>
+        <p>أنظمة مراقبة خاصة بالمتاجر مع كشف الحركة وتتبع العملاء وحماية البضائع</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>الصيانة والدعم</h3>
+        <p>خدمة صيانة دورية ودعم فني على مدار الساعة لضمان عمل أنظمتك بكفاءة دائمة</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>المراقبة عن بعد</h3>
+        <p>إمكانية متابعة كاميراتك من أي مكان في العالم عبر تطبيقات الهاتف والكمبيوتر</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💡</div>
+        <h3>أنظمة ذكية</h3>
+        <p>تكامل أنظمة المراقبة مع الأنظمة الذكية للمنزل والتحكم الصوتي والإشعارات الفورية</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المميزات -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <h2>لماذا تختار حماية برو؟</h2>
+      <p>نحن نتميز بتقديم أفضل الحلول الأمنية بأعلى معايير الجودة</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-number">+500</div>
+        <h3>عميل سعيد</h3>
+        <p>ثقة عملائنا هي هدفنا الأول</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">+10</div>
+        <h3>سنوات خبرة</h3>
+        <p>فريق محترف ذو خبرة واسعة</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">24/7</div>
+        <h3>دعم فني</h3>
+        <p>متواجدون لخدمتكم دائماً</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-number">100%</div>
+        <h3>ضمان حقيقي</h3>
+        <p>ضمان شامل على جميع المنتجات</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات -->
+  <section class="products" id="products">
+    <div class="section-title">
+      <h2>باقاتنا المميزة</h2>
+      <p>اختر الباقة المناسبة لاحتياجاتك بمزايا استثنائية</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-image">📷</div>
+        <div class="product-info">
+          <h3>باقة المنزل الأساسية</h3>
+          <p>4 كاميرات داخلية + جهاز تسجيل + تطبيق هاتف</p>
+          <div class="product-price">1,999 ريال</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🎥</div>
+        <div class="product-info">
+          <h3>باقة المنزل المتقدمة</h3>
+          <p>8 كاميرات خارجية وداخلية + رؤية ليلية + سحابة</p>
+          <div class="product-price">3,499 ريال</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">📹</div>
+        <div class="product-info">
+          <h3>باقة الشركات</h3>
+          <p>16 كاميرا + نظام مركزي + إدارة متعددة المستخدمين</p>
+          <div class="product-price">6,999 ريال</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image">🔒</div>
+        <div class="product-info">
+          <h3>باقة المحلات</h3>
+          <p>6 كاميرات + كشف حركة + تنبيهات سرقة</p>
+          <div class="product-price">2,799 ريال</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل -->
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>تواصل معنا</h2>
+      <p>نحن هنا للإجابة على جميع استفساراتك وتقديم أفضل الحلول</p>
+    </div>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>معلومات الاتصال</h3>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <strong>العنوان</strong>
+              <p>الرياض، المملكة العربية السعودية</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <strong>الهاتف</strong>
+              <p>+966 50 000 0000</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <strong>البريد الإلكتروني</strong>
+              <p>info@hemayapro.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <strong>ساعات العمل</strong>
+              <p>يومياً من 9 صباحاً حتى 9 مساءً</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" placeholder="أدخل اسمك الكامل">
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" placeholder="أدخل رقم هاتفك">
+          </div>
+          <div class="form-group">
+            <label>نوع الخدمة</label>
+            <select>
+              <option>اختر الخدمة المطلوبة</option>
+              <option>تركيب كاميرات منزل</option>
+              <option>تركيب كاميرات شركة</option>
+              <option>تركيب كاميرات محل</option>
+              <option>صيانة أنظمة</option>
+              <option>استشارة عامة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الرسالة</label>
+            <textarea placeholder="اكتب تفاصيل طلبك أو استفسارك"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">إرسال الطلب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="footer-content">
+      <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+        <div class="logo-icon">📹</div>
+        <span>حماية برو</span>
+      </div>
+      <p>شريكك الموثوق لأنظمة المراقبة والأمن والحماية</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="#" class="social-link">💼</a>
+      </div>
+      <div class="copyright">
+        <p>جميع الحقوق محفوظة © 2025 حماية برو لأنظمة المراقبة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // تمرير سلس للروابط
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // تأثير ظهور العناصر عند التمرير
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.service-card, .product-card, .feature-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease-out';
+      observer.observe(el);
+    });
+
+    // معالجة نموذج الاتصال
+    document.querySelector('form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('شكراً لتواصلك معنا! سيتم الرد عليك في أقرب وقت ممكن.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
 
   <style>
     /* الإعدادات العامة للمتصفح والتصميم */
